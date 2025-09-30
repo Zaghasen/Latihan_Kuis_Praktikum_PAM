@@ -13,37 +13,124 @@ class _LoginPageState extends State<LoginPage> {
   bool isLoginSuccess = false;
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        appBar: AppBar(title: Text("Login Page")),
-        body: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [FlutterLogo(size: 150,),_usernameField(), _passwordField(), _loginButton(context)],
+    return Scaffold(
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [Color(0xFF4A00E0), Color(0xFF8E2DE2)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+        ),
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                // Animated Logo
+                TweenAnimationBuilder<double>(
+                  tween: Tween<double>(begin: 0.0, end: 1.0),
+                  duration: const Duration(seconds: 1),
+                  builder: (context, value, child) {
+                    return Opacity(
+                      opacity: value,
+                      child: Transform.scale(scale: value, child: child),
+                    );
+                  },
+                  child: const FlutterLogo(size: 120),
+                ),
+                const SizedBox(height: 20),
+                // Welcome Text
+                TweenAnimationBuilder<double>(
+                  tween: Tween<double>(begin: 0.0, end: 1.0),
+                  duration: const Duration(milliseconds: 800),
+                  builder: (context, value, child) {
+                    return Opacity(
+                      opacity: value,
+                      child: Transform.translate(
+                        offset: Offset(0, 20 * (1 - value)),
+                        child: child,
+                      ),
+                    );
+                  },
+                  child: const Text(
+                    "Welcome Back!",
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                TweenAnimationBuilder<double>(
+                  tween: Tween<double>(begin: 0.0, end: 1.0),
+                  duration: const Duration(milliseconds: 1000),
+                  builder: (context, value, child) {
+                    return Opacity(opacity: value, child: child);
+                  },
+                  child: const Text(
+                    "Please sign in to continue",
+                    style: TextStyle(fontSize: 16, color: Colors.white70),
+                  ),
+                ),
+                const SizedBox(height: 40),
+                _usernameField(),
+                const SizedBox(height: 20),
+                _passwordField(),
+                const SizedBox(height: 30),
+                _loginButton(context),
+              ],
+            ),
+          ),
         ),
       ),
     );
   }
 
   Widget _usernameField() {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-      child: TextFormField(
-        // enabled: true,
-        controller: usernameC,
-        style: TextStyle(
-          color: Colors.white,
-          fontWeight: FontWeight.bold
-        ),
-        decoration: InputDecoration(
-          hintText: "Username. . .",
-          hintStyle: TextStyle(
+    return TweenAnimationBuilder<double>(
+      tween: Tween<double>(begin: 0.0, end: 1.0),
+      duration: const Duration(milliseconds: 1200),
+      builder: (context, value, child) {
+        return Opacity(
+          opacity: value,
+          child: Transform.translate(
+            offset: Offset(50 * (1 - value), 0),
+            child: child,
+          ),
+        );
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: TextFormField(
+          controller: usernameC,
+          style: const TextStyle(
             color: Colors.white,
             fontWeight: FontWeight.bold,
           ),
-          fillColor: Colors.cyan,
-          filled: true,
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.all(Radius.circular(20)),
+          decoration: InputDecoration(
+            prefixIcon: const Icon(Icons.person, color: Colors.white70),
+            hintText: "Username",
+            hintStyle: const TextStyle(
+              color: Colors.white70,
+              fontWeight: FontWeight.w500,
+            ),
+            filled: true,
+            fillColor: Colors.white.withOpacity(0.1),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(25),
+              borderSide: const BorderSide(color: Colors.white, width: 2),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(25),
+              borderSide: const BorderSide(color: Colors.white, width: 2),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(25),
+              borderSide: const BorderSide(color: Colors.white, width: 3),
+            ),
           ),
         ),
       ),
@@ -51,26 +138,48 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Widget _passwordField() {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-      child: TextFormField(
-        enabled: true,
-        obscureText: true,
-        controller: passwordC,
-         style: TextStyle(
-          color: Colors.white,
-          fontWeight: FontWeight.bold
-        ),
-        decoration: InputDecoration(
-          hintText: "Password. . .",
-          hintStyle: TextStyle(
+    return TweenAnimationBuilder<double>(
+      tween: Tween<double>(begin: 0.0, end: 1.0),
+      duration: const Duration(milliseconds: 1400),
+      builder: (context, value, child) {
+        return Opacity(
+          opacity: value,
+          child: Transform.translate(
+            offset: Offset(-50 * (1 - value), 0),
+            child: child,
+          ),
+        );
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: TextFormField(
+          obscureText: true,
+          controller: passwordC,
+          style: const TextStyle(
             color: Colors.white,
             fontWeight: FontWeight.bold,
           ),
-          fillColor: Colors.cyan,
-          filled: true,
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.all(Radius.circular(20)),
+          decoration: InputDecoration(
+            prefixIcon: const Icon(Icons.lock, color: Colors.white70),
+            hintText: "Password",
+            hintStyle: const TextStyle(
+              color: Colors.white70,
+              fontWeight: FontWeight.w500,
+            ),
+            filled: true,
+            fillColor: Colors.white.withOpacity(0.1),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(25),
+              borderSide: const BorderSide(color: Colors.white, width: 2),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(25),
+              borderSide: const BorderSide(color: Colors.white, width: 2),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(25),
+              borderSide: const BorderSide(color: Colors.white, width: 3),
+            ),
           ),
         ),
       ),
@@ -78,65 +187,89 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Widget _loginButton(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: 20, 
-        vertical: 10
-      ),
-      width: MediaQuery.of(context).size.width,
-      child: ElevatedButton(
-        onPressed: () {
-          print("LOGIN");
-          _login();
-        },
-        style: ElevatedButton.styleFrom(
-          foregroundColor: Colors.white,
-          backgroundColor: Colors.cyan,
-        ),
-        child: Text("LOGIN", 
-        style: TextStyle(
-          fontWeight: FontWeight.bold
+    return TweenAnimationBuilder<double>(
+      tween: Tween<double>(begin: 0.0, end: 1.0),
+      duration: const Duration(milliseconds: 1600),
+      builder: (context, value, child) {
+        return Opacity(
+          opacity: value,
+          child: Transform.scale(scale: value, child: child),
+        );
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        width: MediaQuery.of(context).size.width,
+        child: ElevatedButton(
+          onPressed: () {
+            print("LOGIN");
+            _login();
+          },
+          style: ElevatedButton.styleFrom(
+            foregroundColor: Colors.white,
+            backgroundColor: Colors.transparent,
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(30),
+            ),
+            shadowColor: Colors.transparent,
+          ),
+          child: Ink(
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [Color(0xFF4A00E0), Color(0xFF8E2DE2)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              borderRadius: BorderRadius.circular(30),
+            ),
+            child: Container(
+              alignment: Alignment.center,
+              child: const Text(
+                "LOGIN",
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+              ),
+            ),
           ),
         ),
       ),
     );
   }
 
-  void _login(){
+  void _login() {
     String text = "", username, password;
-      username = usernameC.text.trim();
-      password = passwordC.text.trim();
-      // print("Username : $username");
-      // print("Password : $password");
-      if(username == "Erizal" && password == "Erizal86"){
-        //login berhasil
-        setState(() {
-          text = "Login Berhasil!";
-          isLoginSuccess = true;
-        });
-        Navigator.pushReplacement(
-          context,
-         MaterialPageRoute(builder: (context){
-          return HomePage(username: username,);
-        }));
-      }else{
-        // login gagal
-        setState(() {
-          text = "Login Gagal";
-          isLoginSuccess = false;
-        });
-      }
-
-      SnackBar snackBar = SnackBar(
-        backgroundColor: (isLoginSuccess) ? Colors.green : Colors.red,
-        content: Text(
-          text,
-          style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold
-          ),
-        )
+    username = usernameC.text.trim();
+    password = passwordC.text.trim();
+    // print("Username : $username");
+    // print("Password : $password");
+    if (username == "Zalfa Ghalib Hussein" && password == "124230097") {
+      //login berhasil
+      setState(() {
+        text = "Login Berhasil!";
+        isLoginSuccess = true;
+      });
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) {
+            return HomePage(username: username);
+          },
+        ),
       );
-      ScaffoldMessenger.of(context).showSnackBar(snackBar);
+    } else {
+      // login gagal
+      setState(() {
+        text = "Login Gagal";
+        isLoginSuccess = false;
+      });
+    }
+
+    SnackBar snackBar = SnackBar(
+      backgroundColor: (isLoginSuccess) ? Colors.green : Colors.red,
+      content: Text(
+        text,
+        style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+      ),
+    );
+    ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }
 }
